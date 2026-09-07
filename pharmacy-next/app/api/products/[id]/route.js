@@ -32,8 +32,18 @@ export async function PUT(request, { params }) {
         if (auth.error) return NextResponse.json({ error: auth.error }, { status: auth.status })
 
         await dbConnect()
+        const { id } = await params
+        const body = await request.json()
+
         const existingProduct = await Product.findById(id)
         if (!existingProduct) return NextResponse.json({ error: 'Product not found' }, { status: 404 })
+
+        // Calculate original price if discount is set
+        if (body.discount > 0 && body.price) {
+            body.originalPrice = Math.round(body.price / (1 - body.discount / 100))
+        } else if (body.price) {
+            body.originalPrice = body.price
+        }
 
         // Sync images array and primary image
         if (Array.isArray(body.images) && body.images.length > 0) {
