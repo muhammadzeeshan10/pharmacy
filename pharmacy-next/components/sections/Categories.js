@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import CategoryIcon from '@/components/ui/CategoryIcon'
 
 const Categories = () => {
     const [categories, setCategories] = useState([])
@@ -63,12 +64,12 @@ const Categories = () => {
                             className="group relative flex flex-col items-center p-4 md:p-8 rounded-2xl md:rounded-[32px] bg-white border border-border/50 hover:border-primary/40 transition-all duration-500 hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] hover:-translate-y-2 overflow-hidden"
                             style={{ animationDelay: `${index * 100}ms` }}
                         >
-                            {/* Icon or Image Placeholder */}
-                            <div className={`relative z-10 w-12 h-12 md:w-20 md:h-20 rounded-full bg-primary/5 flex items-center justify-center mb-3 md:mb-6 group-hover:scale-110 transition-transform duration-500`}>
-                                <span className={`text-xl md:text-3xl font-black text-primary`}>
-                                    {cat.name.charAt(0)}
-                                </span>
-                            </div>
+                            {/* Category Image or Letter Fallback */}
+                            <CategoryIcon
+                                category={cat}
+                                className="z-10 w-16 h-16 md:w-24 md:h-24 rounded-full bg-primary/5 mb-3 md:mb-6 group-hover:scale-110 transition-transform duration-500 shadow-sm ring-2 ring-primary/10"
+                                sizes="(max-width: 768px) 64px, 96px"
+                            />
                             <h3 className="relative z-10 font-bold text-secondary text-center tracking-tight text-sm md:text-lg group-hover:text-primary transition-colors">
                                 {cat.name}
                             </h3>

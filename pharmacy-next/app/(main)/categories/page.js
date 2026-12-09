@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { ChevronRight, ChevronLeft, Search, Loader2 } from 'lucide-react'
 import { clsx } from 'clsx'
+import CategoryIcon from '@/components/ui/CategoryIcon'
 
 export default function CategoriesPage() {
     const [categories, setCategories] = useState([])
@@ -141,9 +142,12 @@ export default function CategoriesPage() {
                                 }}
                                 className="flex items-center gap-4 p-4 bg-white rounded-2xl border border-border hover:border-primary/30 hover:shadow-md transition-all group active:scale-[0.98] cursor-pointer"
                             >
-                                <div className={`w-12 h-12 rounded-xl ${category.bgColor || 'bg-primary/5'} flex items-center justify-center`}>
-                                    <span className={`text-lg font-black ${category.letterColor || 'text-primary'}`}>{category.name.charAt(0)}</span>
-                                </div>
+                                <CategoryIcon
+                                    category={category}
+                                    className={`w-12 h-12 rounded-xl ${category.bgColor || 'bg-primary/5'} shrink-0`}
+                                    letterClassName={`text-lg font-black ${category.letterColor || 'text-primary'}`}
+                                    sizes="48px"
+                                />
                                 <div className="flex-1 text-left">
                                     <h3 className="font-bold text-secondary group-hover:text-primary transition-colors">{category.name}</h3>
                                     <p className="text-xs text-text-secondary mt-0.5">
@@ -172,9 +176,12 @@ export default function CategoriesPage() {
                             href={`/products?category=${selectedCategory.slug}`}
                             className="flex items-center gap-4 p-4 bg-primary/5 rounded-2xl border border-primary/20 hover:bg-primary/10 transition-all group shadow-sm active:scale-[0.98]"
                         >
-                            <div className={`w-10 h-10 rounded-xl ${selectedCategory.bgColor || 'bg-primary/10'} flex items-center justify-center`}>
-                                <span className={`text-sm font-black ${selectedCategory.letterColor || 'text-primary'}`}>{selectedCategory.name.charAt(0)}</span>
-                            </div>
+                            <CategoryIcon
+                                category={selectedCategory}
+                                className={`w-10 h-10 rounded-xl ${selectedCategory.bgColor || 'bg-primary/10'} shrink-0`}
+                                letterClassName={`text-sm font-black ${selectedCategory.letterColor || 'text-primary'}`}
+                                sizes="40px"
+                            />
                             <div className="flex-1 text-left">
                                 <h3 className="font-bold text-primary">View All {selectedCategory.name}</h3>
                                 <p className="text-xs text-primary/70 mt-0.5">Browse all products</p>
